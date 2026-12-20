@@ -5,6 +5,11 @@ description: Use when the user wants to find, reuse, save, share, correct or ret
 
 # The team STH library
 
+When the user wants a regression test, prevention of a repeated error, or
+review of a skill improvement by the team, use the
+[private correction workflow](../sth/reference/corrections.md) first.
+Such requests never authorize a direct library save or update.
+
 Help the user keep and reuse their work without making them operate the tools.
 Reply in their language. Choose technical fields yourself; do not ask them to
 pick a `kind` or provide attribution metadata.
