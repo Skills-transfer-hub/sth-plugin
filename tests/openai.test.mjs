@@ -41,6 +41,7 @@ describe('OpenAI account package', () => {
       assert.ok(entries.every((path) => path.startsWith('sth/') && !path.includes('..')))
       for (const path of [
         'plugin.json', '.codex-plugin/plugin.json', 'mcp.json', 'README.md', 'LICENSE',
+        'skills/sth/SKILL.md', 'skills/sth/reference/corrections.md',
         'skills/sth-library/SKILL.md', 'skills/sth-transfer/SKILL.md',
         'skills/sth-transfer/reference/compatibility.md',
         'skills/sth-doctor/SKILL.md', 'skills/sth-curate/SKILL.md',
