@@ -10,6 +10,9 @@ Use tool discovery when available, then list the observed names. The known
 library tools are `library_search`, `library_get`, `library_save`,
 `asset_search` and `asset_get`; some server versions also expose
 `capabilities_get`. Its absence alone is not proof that STH is broken.
+Remote servers may additionally offer `skill_correction` and `skill_regression`
+for members with library read access and the corresponding grants. Never use
+either as a connection check. A comparison can incur charges.
 
 ## Separate discovery from a working call
 

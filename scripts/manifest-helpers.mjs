@@ -13,8 +13,7 @@ export const PLUGIN_NAME = 'sth'
 export const VERSION = json('package.json').version
 
 /**
- * Every tool the connector can expose. Newer servers add library_update and
- * library_archive; older ones stop at the other six, so skills must handle both.
+ * The union across supported connectors. Discover actual tools per session.
  */
 export const MCP_TOOLS = [
   'library_search',
@@ -25,6 +24,8 @@ export const MCP_TOOLS = [
   'asset_search',
   'asset_get',
   'capabilities_get',
+  'skill_correction',
+  'skill_regression',
 ]
 
 /** Every manifest that carries the plugin's identity. */

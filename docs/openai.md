@@ -16,7 +16,7 @@ and needs access to an organization with the remote MCP connector enabled.
 ## Create a private account plugin
 
 From the source repository, run `npm test`, `npm run check:reference`, and
-`npm run build:openai`. The output is `dist/sth-openai-0.1.5.tar.gz`, containing
+`npm run build:openai`. The output is `dist/sth-openai-0.1.6.tar.gz`, containing
 one `sth/` directory with the manifest, skills and references, MCP configuration,
 Codex compatibility manifest, icons, and license.
 
@@ -49,6 +49,18 @@ In a fresh chat with the plugin enabled, ask:
    reference, not a live server check.
 3. "Diagnose my STH connection." Verify the answer distinguishes visible tools,
    successful calls, and missing permissions without guessing.
+
+For a selected test skill in your organization, try “@sth turn the missing
+deadline correction into a private test.” Verify that `skill_correction`
+uses fictional data and returns a review link. Confirm the OpenAI transfer
+and number of calls only if you want to run `skill_regression`. With local
+Codex, ask STH to use your ChatGPT plan. The CLI runs each test locally with
+the remote model and returns a report for STH. The review page supports file
+exchange if your client cannot run the CLI. Paid API calls require separate
+consent and a configured STH server.
+The comparison only covers text. The dashboard requires explicit validation
+to share an improvement and independent review to accept it. Older servers
+or restricted connections may lack these tools.
 
 Reading via `library_get` records reuse. Use search for connectivity tests.
 Do not save data merely to test authentication. Test saving only on a user

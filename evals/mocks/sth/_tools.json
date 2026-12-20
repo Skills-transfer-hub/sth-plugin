@@ -195,6 +195,92 @@
           }
         }
       }
+    },
+    {
+      "name": "skill_correction",
+      "description": "Create a private test case with fictional examples and a general rule for a saved skill.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "test": {
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "string"
+              },
+              "expected": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "input",
+              "expected"
+            ]
+          },
+          "control": {
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "string"
+              },
+              "expected": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "input",
+              "expected"
+            ]
+          },
+          "original": {
+            "type": "string"
+          },
+          "replacement": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_id",
+          "updated_at",
+          "test",
+          "replacement"
+        ]
+      }
+    },
+    {
+      "name": "skill_regression",
+      "description": "Compare a private correction with local Codex or the configured OpenAI API, after explicit consent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "check_id": {
+            "type": "string"
+          },
+          "confirmed_calls": {
+            "type": "integer"
+          },
+          "export_codex": {
+            "type": "boolean"
+          },
+          "codex_report": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "check_id",
+          "confirmed_calls"
+        ]
+      }
     }
   ]
 }

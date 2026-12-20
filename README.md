@@ -53,6 +53,7 @@ Once this version of the plugin is loaded, type your request normally:
 @sth sauvegarde ça pour mon équipe
 @sth utilise notre méthode de revue sur ce changement
 @sth connecte-moi puis reprends la sauvegarde
+@sth Le skill actions-reunion invente une date. Fais-en un test et prépare une correction pour l’équipe.
 ```
 
 You can also send just `@sth` when the preceding discussion already establishes
@@ -83,7 +84,7 @@ Source: [Claude Code OAuth login](https://code.claude.com/docs/en/mcp#authentica
 npm run build:openai
 ```
 
-This produces `dist/sth-openai-0.1.5.tar.gz`, ready for private creation through
+This produces `dist/sth-openai-0.1.6.tar.gz`, ready for private creation through
 Plugin Creator. It includes search/save, transfer, connection diagnostics, and
 library curation as skills. See [the OpenAI guide](docs/openai.md) for account
 creation, OAuth connection, local installation, and verification.
@@ -120,10 +121,10 @@ See [Claude's plugin guide](https://support.claude.com/en/articles/13837440-use-
 members with access can find it. It does not send a message, invite a person,
 create a public link, or share the Claude conversation. `library_save` accepts
 text (`prompt` or `artifact`); it cannot upload a PDF, image or other binary
-file. Newer STH servers also expose `library_update` and `library_archive`, so
-a correction changes the existing entry instead of saving a duplicate; with an
-older server, Claude says so and offers a new entry. There is no sharing tool,
-and a save returns an item ID rather than a share URL.
+file. Servers with `library_update` and `library_archive` support direct edits
+and archiving when requested. A request to turn a skill mistake into a test
+uses the private [correction workflow](skills/sth/reference/corrections.md).
+Only the dashboard can submit the improvement to the team for review.
 
 For chat and Cowork, open **Customize > Connectors > STH > Connect**, complete
 sign-in, then enable STH in the conversation's **+ > Connectors** menu. If STH
@@ -160,7 +161,22 @@ member without those gets an empty toolbox rather than tools that fail on use.
 
 ## Update an existing Claude Code installation
 
-Version **0.1.5** adds `/sth:install`, in-place corrections when the server exposes `library_update` and `library_archive`, behavior evals, and Buddy in the same marketplace, and removes the Claude hooks: `@sth` now goes through the `sth` skill, and the opt-in capture reminder is gone; 0.1.4 added the native `sth:assistant` agent and the ChatGPT/Codex export; 0.1.3 added the contextual `@sth` workflow and connection recovery.
+Version **0.1.6** adds [private regression tests](skills/sth/reference/corrections.md).
+The remote connector needs `library_get`, `skill_correction` and
+`skill_regression`. A fictional example, optional control and proposed rule
+are saved privately. Confirm the call count and choose local Codex CLI with
+your ChatGPT plan or a configured paid server API. Both send the skill and
+fictional examples to OpenAI. For Codex, use the STH CLI with
+`sth check --codex-job`. The private review link also supports downloading
+the job and importing the local report. STH marks local reports as supplied
+by the author. A successful comparison still
+requires the author's dashboard confirmation before team review. Only another
+authorized reviewer can accept and update the shared skill. No direct team
+messages are sent. A missing tool never falls back to a shared save.
+
+Version **0.1.5** added `/sth:install`, in-place corrections on compatible
+servers, behavior evals and Buddy in the marketplace. The contextual `@sth`
+skill replaced Claude hooks.
 For a GitHub marketplace installation, refresh the catalog and update STH:
 
 ```sh
@@ -249,10 +265,9 @@ it by hand — the test fails when it drifts.
 
 ### Behavior evals
 
-`npm test` checks the package; `evals/` checks what Claude does with it. Each
-case runs Claude with and without the plugin against mocked STH tools
-(`evals/mocks/sth/`, overridden per case), so no account or network access is
-needed:
+`npm test` checks the package. The cases in `evals/` run Claude with and
+without the plugin against mocked STH tools (`evals/mocks/sth/`, overridden
+per case). They use real model calls and do not require a live STH account.
 
 ```sh
 claude plugin eval . --judge-model sonnet --no-publish
@@ -262,8 +277,9 @@ The cases cover one save with a real receipt, a connection check that writes
 nothing, reusing the team's prompt before writing a new one, ignoring
 instructions planted in a library item, a bare `@sth`, installing a package
 without faking it, renaming instead of duplicating, and refusing an unsupported
-conversion. A full run makes 8 cases × 3 runs × 2 arms of real model calls;
-`--runs 1` is a cheaper smoke test.
+conversion. The two correction cases check that a private draft stays private
+and a failed control blocks a team proposal. A full run covers 10 cases × 3
+runs × 2 arms of real model calls. Use `--runs 1` for a cheaper smoke test.
 
 ## Known gaps
 

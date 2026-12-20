@@ -1,6 +1,6 @@
 ---
 name: sth
-description: Use when the user addresses STH with @sth or invokes the STH entry point to handle the current task. Resolve the intended action from this conversation, take care of connection when needed, and execute the relevant STH workflow. This is the contextual entry point; focused library, transfer, doctor and curation skills provide the details.
+description: Use when the user addresses STH with @sth or invokes the STH entry point to handle the current task. Resolve the intended action from this conversation, including turning a correction into a private regression test, comparing versions and preparing a team review. Handle connection and the relevant library, transfer, doctor or curation workflow.
 ---
 
 # STH, in the current conversation
@@ -57,6 +57,11 @@ does not become an authentication error just because reconnecting is possible.
 
 ## Execute the matching workflow
 
+- **Prevent a repeated mistake.** For “@sth fais-en un test”, “évite que ça
+  se reproduise”, regression checks or a correction for team review, follow
+  [the correction workflow](reference/corrections.md) before any save or edit
+  flow. Use `skill_correction` for a private case and `skill_regression` only
+  with permission for the specific Codex plan or paid API comparison. Team review happens in STH.
 - **Save or share:** follow [the library workflow](../sth-library/SKILL.md).
   Select the referenced work, prepare fields, check duplicates and save it.
   An explicit request for that write already authorizes it; do not ask again.
